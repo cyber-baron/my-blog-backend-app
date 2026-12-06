@@ -1,42 +1,22 @@
 package com.cyberbaron.blog;
 
-import com.cyberbaron.blog.config.WebConfig;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.WebApplicationContext;
 
 import static org.hamcrest.Matchers.*;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@ExtendWith(SpringExtension.class)
-@WebAppConfiguration
-@ContextConfiguration(classes = WebConfig.class)
-@Transactional
-class PostControllerMvcIntegrationTest {
-    @Autowired WebApplicationContext context;
-    private MockMvc mvc;
-    private final ObjectMapper mapper = new ObjectMapper();
+class PostControllerMvcIntegrationTest extends AbstractIntegrationTest {
 
-    @BeforeEach
-    void setUp() {
-        mvc = MockMvcBuilders.webAppContextSetup(context).build();
-    }
+    @Autowired MockMvc mvc;
+    @Autowired ObjectMapper mapper;
 
     private long createPost(String title, String text, String... tags) throws Exception {
         String payload = mapper.writeValueAsString(new com.cyberbaron.blog.dto.post.CreatePostRequest(title, text, java.util.List.of(tags)));

@@ -1,6 +1,5 @@
 package com.cyberbaron.blog;
 
-import com.cyberbaron.blog.config.WebConfig;
 import com.cyberbaron.blog.dto.comment.CreateCommentRequest;
 import com.cyberbaron.blog.dto.post.CreatePostRequest;
 import com.cyberbaron.blog.dto.post.PostPageResponse;
@@ -8,22 +7,13 @@ import com.cyberbaron.blog.dto.post.UpdatePostRequest;
 import com.cyberbaron.blog.service.CommentService;
 import com.cyberbaron.blog.service.PostService;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.web.WebAppConfiguration;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(SpringExtension.class)
-@WebAppConfiguration
-@ContextConfiguration(classes = WebConfig.class)
-@Transactional
-class PostServiceIntegrationTest {
+class PostServiceIntegrationTest extends AbstractIntegrationTest {
     @Autowired PostService posts;
     @Autowired CommentService comments;
 

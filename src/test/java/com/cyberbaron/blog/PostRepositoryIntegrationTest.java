@@ -1,16 +1,12 @@
 package com.cyberbaron.blog;
 
-import com.cyberbaron.blog.config.DatabaseConfig;
 import com.cyberbaron.blog.model.Comment;
 import com.cyberbaron.blog.model.Post;
 import com.cyberbaron.blog.repository.CommentRepository;
 import com.cyberbaron.blog.repository.PostRepository;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Propagation;
@@ -19,10 +15,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = DatabaseConfig.class)
-@Transactional
-class PostRepositoryIntegrationTest {
+class PostRepositoryIntegrationTest extends AbstractIntegrationTest {
     @Autowired PostRepository posts;
     @Autowired CommentRepository comments;
     @Autowired NamedParameterJdbcOperations jdbc;

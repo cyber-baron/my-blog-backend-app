@@ -1,7 +1,7 @@
 name: Build and test
 on:
   push:
-    branches: [main, the-rest-steps-in-project]
+    branches: [main, move-to-spring]
   pull_request:
     branches: [main]
 
@@ -14,6 +14,27 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
-      - name: Run unit and integration tests, package WAR
-        run: mvn -B clean verify
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run unit and integration tests, package executable JAR
+        run: ./gradlew --no-daemon clean build
+      - name: Smoke test executable JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -jar build/libs/my-blog-backend-app-1.0-SNAPSHOT.jar --server.port=18080 > build/smoke-test.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true; wait "$app_pid" 2>/dev/null || true' EXIT
+
+          for attempt in {1..60}; do
+            if ! kill -0 "$app_pid" 2>/dev/null; then
+              cat build/smoke-test.log
+              exit 1
+            fi
+            if curl --fail --silent --max-time 2 http://localhost:18080/api/hello; then
+              exit 0
+            fi
+            sleep 1
+          done
+
+          cat build/smoke-test.log
+          exit 1
